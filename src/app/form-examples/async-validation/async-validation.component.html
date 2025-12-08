@@ -1,0 +1,51 @@
+<h1>Async Validation Lab — Email único</h1>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <!-- NAME -->
+  <div>
+    <label>
+      Nombre:
+      <input type="text" formControlName="name" />
+    </label>
+
+    @if (nameCtrl.touched && nameCtrl.invalid) { @if (nameCtrl.errors?.['required']) {
+    <small> El nombre es obligatorio. </small>
+    } }
+  </div>
+
+  <!-- EMAIL -->
+  <div>
+    <label>
+      Email:
+      <input type="email" formControlName="email" />
+    </label>
+
+    <!-- Estado pending -->
+    @if (emailCtrl.pending) {
+    <p>Verificando disponibilidad...</p>
+    }
+
+    <!-- Errores -->
+    @if (emailCtrl.touched && emailCtrl.invalid && !emailCtrl.pending) { @if
+    (emailCtrl.errors?.['required']) {
+
+    <small> El email es obligatorio. </small>
+    } @if (emailCtrl.errors?.['email']) {
+    <small> El formato de email no es válido. </small>
+    } @if (emailCtrl.errors?.['emailTaken']) {
+    <small> Este email ya está registrado. </small>
+    } }
+  </div>
+
+  <button type="submit" [disabled]="form.pending">Guardar</button>
+</form>
+
+<hr />
+
+<h2>Debug</h2>
+<p>Form status: {{ form.status }}</p>
+<p>Email status: {{ emailCtrl.status }}</p>
+<p>Email pending: {{ emailCtrl.pending }}</p>
+
+<pre>Errores email: {{ emailCtrl.errors | json }}</pre>
+<pre>Valor form: {{ form.value | json }}</pre>
