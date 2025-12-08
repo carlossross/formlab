@@ -1,0 +1,49 @@
+<h1>Form Builder Demo</h1>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <!-- Campo 1: projectName -->
+  <div>
+    <label>
+      Nombre del proyecto:
+      <input type="text" formControlName="projectName" />
+    </label>
+
+    @if (form.controls.projectName.touched && form.controls.projectName.invalid) { @if
+    (form.controls.projectName.errors?.['required']) {}
+    <small> El nombre del proyecto es obligatorio. </small>
+    }
+  </div>
+
+  <!-- Campo 2: owner -->
+  <div>
+    <label>
+      Responsable:
+      <input type="text" formControlName="owner" />
+    </label>
+  </div>
+
+  <!-- FormArray: tasks -->
+  <fieldset formArrayName="tasks">
+    <legend>Tareas</legend>
+
+    @for (ctrl of tasks.controls; track ctrl; let i = $index) {
+    <div>
+      <label>
+        Tarea {{ i + 1 }}:
+        <input [formControlName]="i" />
+      </label>
+
+      <button type="button" (click)="removeTask(i)">Eliminar</button>
+    </div>
+    }
+
+    <button type="button" (click)="addTask()">Añadir tarea</button>
+  </fieldset>
+
+  <button type="submit">Guardar</button>
+</form>
+
+<hr />
+
+<h2>Debug</h2>
+<pre>{{ form.value | json }}</pre>
