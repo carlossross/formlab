@@ -77,11 +77,26 @@
 
 <h2>Debug</h2>
 <p>Estado del form: {{ form.status }}</p>
+<pre>{{ form.touched }}</pre>
+<pre>{{ form.errors | json }}</pre>
 <pre>Valor: {{ form.value | json }}</pre>
 <pre>Errores name: {{ form.controls.name.errors | json }}</pre>
 <pre>Errores email: {{ form.controls.email.errors | json }}</pre>
 <pre>Errores age: {{ form.controls.age.errors | json }}</pre>
-<hr />
-
-<h2>Debug</h2>
 <pre>Tags (controls): {{ tagsArray.controls.length }} items</pre>
+
+<hr />
+<h2>Estado Reactivo (Signals)</h2>
+
+<p><strong>Valid:</strong> {{ isValid() }}</p>
+<p><strong>Invalid:</strong> {{ isInvalid() }}</p>
+<p><strong>Pending:</strong> {{ isPending() }}</p>
+
+<p><strong>Dirty:</strong> {{ dirtySignal() }}</p>
+<p><strong>Touched:</strong> {{ touchedSignal() }}</p>
+
+<p><strong>Errors:</strong></p>
+<pre>{{ errorsSignal() | json }}</pre>
+
+<p><strong>Valor (signal):</strong></p>
+<pre>{{ valueSignal() | json }}</pre>

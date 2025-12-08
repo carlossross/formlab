@@ -1,7 +1,8 @@
 import { JsonPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, computed, effect } from '@angular/core';
 import { FormControl, FormGroup, FormArray, ReactiveFormsModule, Validators } from '@angular/forms';
 import { requiredTrimmed, minAge } from './basic-form.validators';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-basic-form',
@@ -10,6 +11,13 @@ import { requiredTrimmed, minAge } from './basic-form.validators';
   styleUrl: './basic-form.component.scss',
 })
 export class BasicFormComponent {
+  constructor() {
+    effect(() => {
+      console.log('Form status (signal):', this.statusSignal());
+      console.log('Form value (signal):', this.valueSignal());
+    });
+  }
+
   form = new FormGroup({
     name: new FormControl<string | null>(null, {
       validators: [requiredTrimmed()],
@@ -26,6 +34,33 @@ export class BasicFormComponent {
       new FormControl<string | null>('Angular'),
       new FormControl<string | null>('React'),
     ]),
+  });
+
+  // Signal basado en valueChanges
+  valueSignal = toSignal(this.form.valueChanges, {
+    initialValue: this.form.value,
+  });
+
+  // Signal basada en statusChanges
+  statusSignal = toSignal(this.form.statusChanges, {
+    initialValue: this.form.status,
+  });
+
+  isValid = computed(() => this.statusSignal() === 'VALID');
+  isInvalid = computed(() => this.statusSignal() === 'INVALID');
+  isPending = computed(() => this.statusSignal() === 'PENDING');
+
+  dirtySignal = computed(() => {
+    this.valueSignal();
+    return this.form.dirty;
+  });
+  touchedSignal = computed(() => {
+    this.valueSignal();
+    return this.form.touched;
+  });
+  errorsSignal = computed(() => {
+    this.valueSignal();
+    return this.form.errors;
   });
 
   get tagsArray(): FormArray<FormControl<string | null>> {
