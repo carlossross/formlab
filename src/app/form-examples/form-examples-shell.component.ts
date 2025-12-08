@@ -1,15 +1,16 @@
 import { Component } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-form-examples-shell',
-  imports: [RouterLink, RouterOutlet],
+  imports: [RouterLink, RouterOutlet, RouterLinkActive],
   template: `
     <h2>FormLab</h2>
 
     <!-- Este menú es temporal; luego lo estilizamos -->
     <nav>
-      <a routerLink="basic">Basic Form</a>
+      <a routerLink="basic" routerLinkActive="active">Basic Form</a>
+      <a routerLink="dynamic" routerLinkActive="active">Dynamic</a>
     </nav>
 
     <hr />

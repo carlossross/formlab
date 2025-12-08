@@ -1,0 +1,69 @@
+<h1>Dynamic Form — Experiencias laborales</h1>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <fieldset formArrayName="jobs">
+    <legend>Experiencias</legend>
+
+    @for (jobGroup of jobsArray.controls; track jobGroup; let i = $index) {
+    <div [formGroupName]="i">
+      <h3>Experiencia {{ i + 1 }}</h3>
+
+      <label>
+        Puesto:
+        <input type="text" formControlName="position" />
+      </label>
+      @if (jobGroup.controls['position'].touched && jobGroup.controls['position'].invalid) {
+      <div>
+        @if(jobGroup.controls['position'].errors?.['required']){}
+        <small> El puesto es obligatorio. </small>
+      </div>
+      }
+
+      <label>
+        Empresa:
+        <input type="text" formControlName="company" />
+      </label>
+      @if (jobGroup.controls['company'].touched && jobGroup.controls['company'].invalid) {
+      <div>
+        @if (jobGroup.controls['company'].errors?.['required']) {}
+        <small> La empresa es obligatoria. </small>
+      </div>
+      }
+
+      <label>
+        Años de experiencia:
+        <input type="number" formControlName="years" />
+      </label>
+      @if (jobGroup.controls['years'].touched && jobGroup.controls['years'].invalid) {
+      <div>
+        @if (jobGroup.controls['years'].errors?.['min']) {
+        <small> Los años no pueden ser negativos. </small>
+        }
+      </div>
+      }
+
+      <button type="button" (click)="removeJob(i)">Eliminar experiencia</button>
+      <hr />
+    </div>
+    }
+
+    <button type="button" (click)="addJob()">Añadir experiencia</button>
+  </fieldset>
+
+  <button type="submit">Guardar</button>
+</form>
+
+<hr />
+
+<h2>Debug</h2>
+<pre>{{ form.value | json }}</pre>
+<hr />
+
+<h2>Estado del Dynamic Form (Signals)</h2>
+
+<p><strong>Total experiencias:</strong> {{ jobsCountSignal() }}</p>
+<p><strong>Válidas:</strong> {{ validJobsCountSignal() }}</p>
+<p><strong>Inválidas:</strong> {{ invalidJobsCountSignal() }}</p>
+
+<p><strong>Valor (signal):</strong></p>
+<pre>{{ valueSignal() | json }}</pre>
