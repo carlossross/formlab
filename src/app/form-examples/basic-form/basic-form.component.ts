@@ -1,6 +1,6 @@
 import { JsonPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, FormArray, ReactiveFormsModule, Validators } from '@angular/forms';
 import { requiredTrimmed, minAge } from './basic-form.validators';
 
 @Component({
@@ -22,7 +22,24 @@ export class BasicFormComponent {
       validators: [minAge(18)],
       updateOn: 'blur',
     }),
+    tags: new FormArray<FormControl<string | null>>([
+      new FormControl<string | null>('Angular'),
+      new FormControl<string | null>('React'),
+    ]),
   });
+
+  get tagsArray(): FormArray<FormControl<string | null>> {
+    return this.form.controls.tags as FormArray<FormControl<string | null>>;
+  }
+
+  addTag() {
+    this.tagsArray.push(new FormControl<string | null>(null));
+  }
+
+  removeTag(index: number) {
+    console.log('index', index);
+    this.tagsArray.removeAt(index);
+  }
 
   onSubmit() {
     // patrón típico: si es inválido, marcamos todo como 'touched'
