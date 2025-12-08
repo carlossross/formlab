@@ -1,0 +1,67 @@
+<h1>Basic Reactive Form</h1>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <!-- NAME -->
+  <div>
+    <label>
+      Nombre:
+      <input type="text" formControlName="name" />
+    </label>
+
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+    <div>
+      @if (form.controls.name.errors?.['requiredTrimmed']) {}
+      <small> El nombre es obligatorio y no pueden ser solo espacios. </small>
+    </div>
+    }
+  </div>
+
+  <!-- EMAIL -->
+  <div>
+    <label>
+      Email:
+      <input type="email" formControlName="email" />
+    </label>
+
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+    <div>
+      @if (form.controls.email.errors?.['required']) {
+      <small> El email es obligatorio. </small>
+      } @if ( form.controls.email.errors?.['email'] ) {
+
+      <small> El formato de email no es válido. </small>
+      }
+    </div>
+    }
+  </div>
+
+  <!-- AGE -->
+  <div>
+    <label
+      >Edad:
+      <input type="number" formControlName="age" />
+    </label>
+
+    @if (form.controls.age.touched && form.controls.age.invalid) {
+    <div>
+      @if (form.controls.age.errors?.['minAge']) {
+      <small
+        >Debes tener al menos {{form.controls.age.errors?.['minAge'].min}} años. (actual:
+        {{form.controls.age.errors?.['minAge'].actual}})
+      </small>
+      }
+    </div>
+    }
+  </div>
+
+  <button type="submit">Guardar</button>
+</form>
+
+<hr />
+
+<h2>Debug</h2>
+<p>Estado del form: {{ form.status }}</p>
+<pre>Valor: {{ form.value | json }}</pre>
+<pre>Errores name: {{ form.controls.name.errors | json }}</pre>
+<pre>Errores email: {{ form.controls.email.errors | json }}</pre>
+<pre>Errores age: {{ form.controls.age.errors | json }}</pre>
