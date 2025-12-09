@@ -4,6 +4,7 @@ import { BasicFormComponent } from './basic-form/basic-form.component';
 import { DynamicFormComponent } from './dynamic-form/dynamic-form.component';
 import { BuilderFormComponent } from './builder-form/builder-form.component';
 import { AsyncValidationComponent } from './async-validation/async-validation.component';
+import { CvaFormComponent } from './cva-form/cva-form.component';
 
 export const FORM_EXAMPLES_ROUTES: Routes = [
   {
@@ -14,6 +15,7 @@ export const FORM_EXAMPLES_ROUTES: Routes = [
       { path: 'dynamic', component: DynamicFormComponent },
       { path: 'form-builder', component: BuilderFormComponent },
       { path: 'async', component: AsyncValidationComponent },
+      { path: 'cva', component: CvaFormComponent },
       {
         path: '',
         pathMatch: 'full',

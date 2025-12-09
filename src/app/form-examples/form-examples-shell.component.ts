@@ -13,6 +13,7 @@ import { RouterLink, RouterOutlet, RouterLinkActive } from '@angular/router';
       <a routerLink="dynamic" routerLinkActive="active">Dynamic</a>
       <a routerLink="form-builder" routerLinkActive="active">FormBuilder Form</a>
       <a routerLink="async" routerLinkActive="active">Async Validation</a>
+      <a routerLink="cva" routerLinkActive="active">CVA + Signals</a>
     </nav>
 
     <hr />

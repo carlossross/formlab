@@ -1,0 +1,43 @@
+<h1>CVA con Signals — Demo</h1>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <!-- TITLE con CVA -->
+  <div>
+    <app-fancy-input
+      label="Título"
+      type="text"
+      formControlName="title"
+      [hasError]="titleCtrl.touched && titleCtrl.invalid"
+      [requiredMark]="true"
+    ></app-fancy-input>
+
+    @if (titleCtrl.touched && titleCtrl.invalid) { @if (titleCtrl.errors?.['required']) {
+    <small> El título es obligatorio. </small>
+    } }
+  </div>
+
+  <!-- EMAIL con CVA -->
+  <div>
+    <app-fancy-input
+      label="Email"
+      type="email"
+      formControlName="email"
+      [hasError]="emailCtrl.touched && emailCtrl.invalid"
+      [requiredMark]="true"
+    ></app-fancy-input>
+
+    @if (emailCtrl.touched && emailCtrl.invalid) { @if (emailCtrl.errors?.['required']) {
+    <small> El email es obligatorio. </small>
+    } @if (emailCtrl.errors?.['email']) {
+    <small> El formato del email no es válido. </small>
+    } }
+  </div>
+
+  <button type="submit">Guardar</button>
+</form>
+
+<hr />
+
+<h2>Debug</h2>
+<pre>Valor: {{ form.value | json }}</pre>
+<pre>Status: {{ form.status }}</pre>
